@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Courses — Alea{% endblock %}{% block content %}
+<div class="page-head"><div><div class="eyebrow">EXPLORE AND DISCOVER</div><h1>Find your next learning path.</h1><p class="muted">Start with a subject that interests you.</p></div></div><div class="course-grid catalog">{% for c in courses %}<a class="course-tile" href="{{ url_for('course_detail', course_id=c.id) }}"><span class="tile-symbol">✦</span><small>{{ c.category }} · {{ c.level }}</small><h3>{{ c.title }}</h3><p>{{ c.description }}</p><b>View learning path →</b></a>{% endfor %}</div>
+{% endblock %}

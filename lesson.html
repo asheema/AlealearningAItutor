@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ lesson.title }} — Alea{% endblock %}{% block content %}
+<div class="reading"><div class="eyebrow">{{ lesson.course.category }} · LESSON {{ lesson.position }}</div><h1>{{ lesson.title }}</h1><div class="reading-body"><p>{{ lesson.content }}</p><div class="tip"><b>Try this:</b> Explain the main idea in your own words. If you get stuck, ask your AI tutor for another explanation.</div><a class="textlink" href="{{ url_for('tutor') }}">Ask the AI tutor →</a></div><form method="post"><button class="btn">Mark lesson complete ✓</button></form></div>
+{% endblock %}

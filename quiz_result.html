@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Quiz result — Alea{% endblock %}{% block content %}
+<div class="result-card"><div class="eyebrow">YOUR RESULT</div><div class="big-score">{{ score }}<span>/{{ total }}</span></div><h1>{{ 'Nice work!' if total and score/total >= .7 else 'Keep practicing.' }}</h1><p class="muted">You answered {{ score }} out of {{ total }} questions correctly.</p><a class="btn" href="{{ url_for('course_detail', course_id=course.id) }}">Back to course</a><a class="textlink" href="{{ url_for('tutor') }}">Review with your AI tutor →</a></div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Alea Learning{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body>
+<nav class="nav"><a class="brand" href="{{ url_for('home') }}">alea<span>.</span></a>
+<div class="navlinks"><a href="{{ url_for('courses') }}">Courses</a>{% if current_user %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('tutor') }}">AI Tutor</a><a href="{{ url_for('resources') }}">My Resources</a><a class="navbtn" href="{{ url_for('logout') }}">Log out</a>{% else %}<a href="{{ url_for('login') }}">Log in</a><a class="navbtn" href="{{ url_for('register') }}">Get started</a>{% endif %}</div>
+</nav>
+<main class="wrap">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer><a class="brand footbrand" href="{{ url_for('home') }}">alea<span>.</span></a><p>Learn at your pace. Grow with confidence.</p><small>Independent learning-platform prototype. Not affiliated with Alea Learning.</small></footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
